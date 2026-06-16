@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My To-Do · 매일 누적 관리</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📋 매일 누적 To-Do</h1>
+    <p class="subtitle">캘린더에서 날짜를 선택해 그날의 할 일을 관리하세요.</p>
+  </header>
+
+  <main class="layout">
+    <!-- 좌측(상단): 캘린더 -->
+    <section class="calendar-pane">
+      <div class="calendar-controls">
+        <button id="prevMonth" class="nav-btn" aria-label="이전 달">‹</button>
+        <h2 id="monthLabel" class="month-label"></h2>
+        <button id="nextMonth" class="nav-btn" aria-label="다음 달">›</button>
+        <button id="todayBtn" class="today-btn">오늘</button>
+      </div>
+      <div class="weekday-row">
+        <span class="sun">일</span><span>월</span><span>화</span>
+        <span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <!-- 우측: 선택한 날짜의 To-Do List -->
+    <section class="todo-pane">
+      <div class="todo-header">
+        <h2 id="selectedDateLabel">날짜를 선택하세요</h2>
+        <div id="progressWrap" class="progress-wrap" hidden>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="progressText" class="progress-text"></span>
+        </div>
+      </div>
+
+      <form id="todoForm" class="todo-form">
+        <input id="todoInput" type="text" placeholder="할 일을 입력하고 Enter" autocomplete="off" />
+        <button type="submit" class="add-btn">추가</button>
+      </form>
+
+      <ul id="todoList" class="todo-list"></ul>
+      <p id="emptyMsg" class="empty-msg">아직 등록된 할 일이 없습니다.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
