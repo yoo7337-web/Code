@@ -4,3 +4,8 @@ __pycache__/
 *.pyo
 .venv/
 venv/
+
+# 로컬 벡터 인덱스 / 업로드 자료 (커밋 금지)
+data/index/
+data/standards/
+
