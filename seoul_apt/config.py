@@ -47,6 +47,7 @@ SEOUL_DISTRICTS = {
 BACKFILL_START_YM = "202101"       # 백필 시작 계약년월 (최근 5년 기준)
 DAILY_LOOKBACK_MONTHS = 3          # 일일 수집 시 재수집할 최근 개월 수(신고 지연/정정 대응)
 NUM_OF_ROWS = 1000                 # API 페이지당 행 수
+MIN_MONTH_SAMPLE = 10              # 구 대표값·랭킹에 쓸 월의 최소 매매 표본(부분월/희소월 제외)
 REQUEST_TIMEOUT = 30               # 초
 REQUEST_SLEEP = 0.12               # 호출 사이 대기(속도제한 완화)
 MAX_RETRY = 4                      # 네트워크 오류 재시도 횟수

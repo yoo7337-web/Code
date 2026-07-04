@@ -23,6 +23,20 @@ def _month(deal_date: str) -> str:
     return deal_date[:7]  # 'YYYY-MM'
 
 
+def representative_months(monthly: list[dict]) -> list[dict]:
+    """대표값 산정용 월 목록 - 평단가가 있고 표본이 충분한 월만.
+
+    현재 진행 중인 부분월(예: 이달 초, 거래 1~2건)이 대표 평단가·랭킹을
+    왜곡하지 않도록 MIN_MONTH_SAMPLE 미만 월을 제외한다. 충분한 월이 하나도
+    없으면(수집 초기) 표본 기준을 버리고 평단가 있는 월로 대체한다.
+    """
+    ok = [m for m in monthly
+          if m["ppy_median"] and m["sale_count"] >= config.MIN_MONTH_SAMPLE]
+    if ok:
+        return ok
+    return [m for m in monthly if m["ppy_median"]]
+
+
 # ── 구 단위 월별 추세 ────────────────────────────────────────────────────
 def district_monthly(conn, lawd_cd: str) -> list[dict]:
     """구의 월별 매매/전세/월세 중앙값·건수·평단가."""
@@ -200,7 +214,7 @@ def district_rankings(conn) -> list[dict]:
     out = []
     for lawd_cd, name in config.SEOUL_DISTRICTS.items():
         monthly = district_monthly(conn, lawd_cd)
-        ppy_months = [m for m in monthly if m["ppy_median"]]
+        ppy_months = representative_months(monthly)
         if not ppy_months:
             continue
         latest = ppy_months[-1]["ppy_median"]

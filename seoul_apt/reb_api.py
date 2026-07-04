@@ -17,12 +17,13 @@ import requests
 
 from . import config, db
 
-BASE = "https://www.reb.or.kr/r-one/openapi/SttsApiTbl.do"
+# 통계표 '데이터' 조회 엔드포인트(SttsApiTblData). SttsApiTbl 은 표 메타(목록)만 반환한다.
+BASE = "https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
 
 # (STATBL_ID, 지표명, 수집주기) - 필요 시 R-ONE 통계표 목록 기준으로 수정
 REB_STATS = [
-    ("A_2024_00178", "아파트 매매가격지수", "MM"),
-    ("A_2024_00179", "아파트 전세가격지수", "MM"),
+    ("A_2024_00178", "아파트 매매가격지수", "MM"),  # (월) 지역별 매매지수_아파트
+    ("A_2024_00182", "아파트 전세가격지수", "MM"),  # (월) 지역별 전세지수_아파트
 ]
 
 
@@ -96,7 +97,8 @@ def _period(row: dict) -> str | None:
 
 
 def _region(row: dict) -> str:
-    for k in ("CLS_NM", "C1_NM", "CLS_FULLNM", "REGION_NM"):
+    # CLS_FULLNM 은 '서울>도심권' 처럼 상위 지역을 포함하므로 서울 필터에 유리하다.
+    for k in ("CLS_FULLNM", "CLS_NM", "C1_NM", "REGION_NM"):
         v = row.get(k)
         if v:
             return str(v).strip()

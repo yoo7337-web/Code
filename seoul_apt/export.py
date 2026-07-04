@@ -42,7 +42,8 @@ def export_all(conn, kakao_js_key: str | None = None) -> dict:
         totals["rent"] += rent_count
         totals["complex"] += len(complexes)
 
-        latest = monthly[-1] if monthly else {}
+        rep_months = aggregate.representative_months(monthly)
+        latest = rep_months[-1] if rep_months else {}
         district_list.append({
             "lawd_cd": lawd_cd, "name": name,
             "sale_count": sale_count,
